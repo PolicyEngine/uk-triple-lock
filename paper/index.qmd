@@ -395,7 +395,7 @@ $$L_t = \max\bigl(L_{t-1}\,(1 + \max(c_t, f)),\; A_t\bigr).$$
 
 The rules can first differ in April `{python} SWITCH + 1`, so the saving in `{python} fy(SWITCH)` is zero. Two choices are ours: the rule uses the triple lock's measures, and we round any top-up to the earnings path up to the next `{python} TENTH` points. In a year when the rule returns towards its earnings path it rises by less than earnings, so it needs primary legislation: section 150A of the Social Security Administration Act 1992 requires the basic and new State Pension, the lower-rate Category B and the Category C and D retirement pensions, and the Pension Credit standard minimum guarantee to rise at least in line with earnings [@ssaa1992_s150a], and section 132A of its Northern Ireland counterpart lets the Department for Communities make a corresponding order [@ssaani1992_s132a].
 
-An April is earnings-led when earnings growth exceeds the higher of CPI and the floor, and price- or floor-led when the higher of CPI and the floor exceeds earnings growth; a change of lead is a change between the two in consecutive Aprils, and a floor year is one in which May–July earnings growth is below `{python} FLOOR`. The gap is how far the adjusted rule's level falls below the triple lock's, in log points (hundredths of a difference in natural logarithms, close to percentages when small). The analysis plan is the public, dated file that specifies each test and model (github.com/PolicyEngine/uk-triple-lock, file docs/METHOD.md).
+We call an April earnings-led when earnings growth exceeds the higher of CPI and the floor, and price- or floor-led when the higher of CPI and the floor exceeds earnings growth; in an April when the two are equal to the `{python} TENTH` point to which ONS publishes the inputs, as in April 2017, neither leads. We call a change between the two in consecutive Aprils a change of lead, and a year in which May–July earnings growth falls below `{python} FLOOR` a floor year. The gap measures how far the adjusted rule's level falls below the triple lock's, in log points (hundredths of a difference in natural logarithms, close to percentages when small). The analysis plan, a public, dated file, specifies each test and model (github.com/PolicyEngine/uk-triple-lock, file docs/METHOD.md).
 
 ### Where the saving comes from
 
@@ -1336,7 +1336,7 @@ display(Markdown(md_table(["Run", "Median", "5th to 95th", "Above £10bn (%)"], 
 #| tbl-cap: "Posterior predictive checks of the forecast-error record: each statistic, realised and over 4,000 replicated records, with the share of replications at or above it. Points; the last rows were added after seeing the registered checks."
 ST = D.B1_VAL["replicated_error_records"]["statistics"]
 NAMES = {"floor_share": "Share of cells with earnings growth below the floor",
-         "switches_per_path": "Changes of lead per four-year window", "max_abs_error_points": "Largest absolute error"}
+         "switches_per_path": "Changes of lead between CPI and earnings, ignoring the floor, per four-year window", "max_abs_error_points": "Largest absolute error"}
 for h in range(1, 5):
     NAMES[f"sd_cpi_h{h}"] = f"Standard deviation of CPI errors, {words(h)} year{'s' if h > 1 else ''} ahead"
     NAMES[f"sd_earnings_h{h}"] = f"Standard deviation of earnings errors, {words(h)} year{'s' if h > 1 else ''} ahead"
