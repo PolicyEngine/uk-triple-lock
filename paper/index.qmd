@@ -947,7 +947,7 @@ ex_gain = sum(x is not None and x < -0.005 for x in _shares)
 
 ```{python}
 #| label: tbl-account
-#| tbl-cap: "From gross to net on the OBR long-term path in the final year, £ billion. Offsets are signed to sum to the net saving; figures may not sum because of rounding."
+#| tbl-cap: "From gross to net on the OBR long-term path in the final year, £ billion. Offsets are signed to sum to the net saving; figures may not sum because of rounding. Other taxes and benefits cover Universal Credit, capital gains tax and the TV licence."
 # Universal Credit barely moves for pensioners; it is folded into the other taxes and benefits.
 small = [(label, v) for label, v in acc["rows"] if "Universal Credit" in label]
 body = [["Gross saving (State Pension)", num(acc["gross"], 2)]]
@@ -959,7 +959,7 @@ display(Markdown(md_table(["", f"{fy(FINAL)} (£bn)"], body)))
 
 ### Who has less income {#sec-incomes}
 
-The household results come from the same runs. The model recalculates every pensioner's State Pension and, with it, their income tax, Pension Credit, Housing Benefit, council tax reduction and Winter Fuel Payment. We report them on the OBR long-term path, the larger of the two OBR runs, and give the poverty changes on the OBR central path and the two simulated paths picked by their gap beside it. Cash and percentage changes in income scale roughly with the gap in the pension; poverty rates do not.
+The household results come from the same runs. The model recalculates every pensioner's State Pension and, with it, their income tax and capital gains tax, Pension Credit, Housing Benefit, council tax reduction, Universal Credit, Winter Fuel Payment and TV licence. We report them on the OBR long-term path, the larger of the two OBR runs, and give the poverty changes on the OBR central path and the two simulated paths picked by their gap beside it. Cash and percentage changes in income scale roughly with the gap in the pension; poverty rates do not.
 
 On the OBR long-term path households with less income under the adjusted Triple Lock than under the triple lock in `{python} fy(FINAL)` have `{python} gbp(w_loss)` a year less on average, against `{python} gbp(c_final["mean_loss"])` on the OBR central path. Single pensioners have `{python} pct(-hh["single_pensioner"]["pct_income_change"], 1)` less income than under the triple lock on average, and pensioner couples `{python} pct(-hh["pensioner_couple"]["pct_income_change"], 1)`. The share of households with at least £1 a year less income, `{python} ("about " + pct(lose_hi, 0)) if pct(lose_lo, 0) == pct(lose_hi, 0) else (pct(lose_lo, 0) + " to " + pct(lose_hi, 0))` on every path, counts the households that receive a State Pension and says nothing about the size of the effect.
 
