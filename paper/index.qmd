@@ -1469,6 +1469,6 @@ display(Markdown(md_table(heads, body, "lrrrr") +
 
 ```{python}
 #| label: fig-pensioners
-#| fig-cap: "Benefits make up a varying share of the lower pension, depending on each pensioner's thresholds. Change in State Pension (bars) and in net income (line), £ a year, model path near the median gap; y-axes differ."
+#| fig-cap: "Benefits make up a varying share of the lower pension, depending on each pensioner's thresholds. Change in State Pension (bars) and in net income (line), £ a year, model path near the median gap."
 F.pensioners(EXP);
 ```

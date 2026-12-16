@@ -225,7 +225,7 @@ def pensioners(pid):
     """Step 4: each example pensioner's change in State Pension and in income, each year, on a path."""
     exs = D.examples(D.path(pid))
     titles = [f"({l}) {short_label(ex['meta'])}" for l, ex in zip("abcd", exs.values())]
-    fig = make_subplots(rows=2, cols=2, subplot_titles=titles, shared_xaxes=True, shared_yaxes=True,
+    fig = make_subplots(rows=2, cols=2, subplot_titles=titles, shared_xaxes=True, shared_yaxes="all",
                         vertical_spacing=0.14, horizontal_spacing=0.06)
     for i, ex in enumerate(exs.values()):
         r, c = divmod(i, 2)
