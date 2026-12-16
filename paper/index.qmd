@@ -498,7 +498,7 @@ F.past_years();
 
 We compute every saving and household figure for a given path by running PolicyEngine UK [@ahmadi2026; @policyengine_py; @policyengine_uk] on the whole survey population, once under each rule. Like the static models that @sutherland2013 describe, PolicyEngine UK applies the tax and benefit rules of each year to survey households. It can also add behavioural responses; our code switches them off, so behaviour stays fixed in every run (@sec-appendix).
 
-All runs but those of @sec-b1's sample use policyengine `{python} V2["policyengine"]`, which pins policyengine-uk `{python} V2["policyengine_uk"]` and policyengine-core `{python} V2["policyengine_core"]`, with the national Microcosm dataset for `{python} fy(2024)` published with it (`{python} count(V2["households"])` households, whose records are built on the Family Resources Survey) [@microcosm2026]. The full runs on a sample of the forecast's paths use policyengine-uk `{python} FR["model"]` with a later build of that dataset; we rerun the two OBR paths on it and compare the sample only with those reruns (@sec-b1). We use the Enhanced Family Resources Survey, version `{python} V2["efrs"]`, only for the check against DWP's caseloads (@tbl-coverage). A path's CPI and earnings growth replace the model's economic assumptions before the data load, so benefit rates, tax thresholds and earnings follow it, and every run checks that they do. Only the basic and new State Pension differ between the two runs of a path. Under both rules the additional State Pension rises with September CPI and State Pension age follows the law's timetable. We model pension-age Housing Benefit under current law. We give money in cash terms for the UK unless we say otherwise.
+All runs but those of @sec-b1's sample use policyengine `{python} V2["policyengine"]`, which pins policyengine-uk `{python} V2["policyengine_uk"]` and policyengine-core `{python} V2["policyengine_core"]`, with the national Microcosm dataset for `{python} fy(2024)` published with it (`{python} count(V2["households"])` households, whose records are built on the Family Resources Survey) [@microcosm2026]. The full runs on a sample of the forecast's paths use policyengine-uk `{python} FR["model"]` with a later build of that dataset; we rerun the two OBR paths on it and compare the sample only with those reruns (@sec-b1). A path's CPI and earnings growth replace the model's economic assumptions before the data load, so benefit rates, tax thresholds and earnings follow it, and every run checks that they do. Only the basic and new State Pension differ between the two runs of a path. Under both rules the additional State Pension rises with September CPI and State Pension age follows the law's timetable. We model pension-age Housing Benefit under current law. We give money in cash terms for the UK unless we say otherwise.
 
 The paper's repository (github.com/PolicyEngine/uk-triple-lock) holds the code, the analysis plan, the stored results (the files of the Bayesian forecast, of the results under stated volatility and of the second model record the random seeds of their draws) and the manuscript, whose build script recomputes every number, table and figure from those files without running a simulation. The replay, the Bayesian forecast, the results under stated volatility and the scores of both registered models are rule arithmetic on public ONS and OBR series and on stored outputs of the microsimulation runs, all of which the repository holds, so a reader can reproduce them without survey data. The microsimulation runs need the Microcosm dataset, to which access is controlled [@microcosm2026]; the repository stores their outputs.
 
@@ -1038,7 +1038,7 @@ In each April since 2022 the Pension Credit guarantee has risen by the same perc
 
 ```{python}
 #| label: tbl-coverage
-#| tbl-cap: "Our data against DWP's Spring Forecast 2026, Great Britain. Microcosm underlies every result; the Enhanced FRS is a check. Claims count benefit units. (a) DWP includes payments abroad. (b) Excludes Universal Credit housing costs."
+#| tbl-cap: "Our data against DWP's Spring Forecast 2026, Great Britain. Claims count benefit units. (a) DWP includes payments abroad. (b) Excludes Universal Credit housing costs."
 COV_LABELS = {
     "state_pension_bn": "State Pension, excluding payments abroad (£bn)",
     "flat_rate_bn": "Basic and new State Pension (a) (£bn)",
@@ -1053,10 +1053,8 @@ body = []
 for r in cov["rows"]:
     d = 2 if r["key"].endswith("_m") else 1
     body.append([COV_LABELS.get(r["key"], r["label"]), num(r["dwp"], d),
-                 num(r["primary_gb"], d), pct(100 * r["primary_gb_over_dwp"], 0),
-                 num(r["sensitivity_gb"], d), pct(100 * r["sensitivity_gb_over_dwp"], 0)])
-display(Markdown(md_table([fy(cov["year"]), "DWP", "Microcosm: Value", "Microcosm: % of DWP",
-                           f"Enhanced FRS {V2['efrs']}: Value", f"Enhanced FRS {V2['efrs']}: % of DWP"], body)))
+                 num(r["primary_gb"], d), pct(100 * r["primary_gb_over_dwp"], 0)])
+display(Markdown(md_table([fy(cov["year"]), "DWP", "Microcosm: Value", "Microcosm: % of DWP"], body)))
 ```
 
 ### The reconciliation with DWP's costing {#sec-dwp}

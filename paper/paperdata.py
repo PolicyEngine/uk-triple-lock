@@ -375,7 +375,6 @@ V2 = {
     "policyengine_uk": BUNDLE["model_version"],
     "policyengine_core": BUNDLE["core_version"],
     "microcosm": PROV["datasets"]["primary"].split("@")[1],     # the national cut's build hash
-    "efrs": PROV["datasets"]["sensitivity"].split("@")[1],      # Enhanced FRS, coverage check only
     "anchor_year": str(BUNDLE["ageing_anchor"]["year"]),         # the data's calibration year
     "households": R["coverage"]["datasets"]["primary"]["records"]["households"],
     "mean_path_pp": num(100 * abs(next(iter(R["scenario_envelope"]["paired_earnings_mean_paths"]["scenarios"].values()))
