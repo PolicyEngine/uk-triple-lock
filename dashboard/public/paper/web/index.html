@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB">
 <head>
   <meta charset="utf-8" />
-  <meta name="generator" content="pandoc" />
+  <meta name="generator" content="pandoc 3.11" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
   <meta name="author" content="Vahid Ahmadi, PolicyEngine" />
   <meta name="author" content="Max Ghenis, PolicyEngine" />
@@ -12,10 +12,13 @@
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     /* The extra [class] is a hack that increases specificity enough to
        override a similar rule in reveal.js */
@@ -95,9 +98,10 @@ earnings (63% against published earnings). A Bayesian model fitted to
 the OBR’s forecast errors puts the 2039-40 median gross saving at £9bn
 (£6.4bn net), with a little under half of paths above £10bn, given the
 model, its priors and 2027–38 forecast errors as large as in 2011–26.
-Gross medians are £6.8bn without 2021–23 and £8.0bn at outturn scale.
-The OBR’s central and long-term paths give £0.5bn and £10.9bn gross. On
-paths near the median, losing households average £681 a year less.</p>
+Gross medians are £6.8bn without 2021–23, £8.0bn at outturn scale. The
+OBR’s central path gives £0.5bn gross, £10.9bn with its long-term
+premium. On paths near the median, losing households average £681 a year
+less.</p>
 <p><strong>Keywords:</strong> pension indexation; triple lock;
 microsimulation; Bayesian forecasting; uncertainty; public policy.
 <strong>JEL codes:</strong> H55, H68, C11, C53.</p>
@@ -113,24 +117,24 @@ keeps that gain in all later years. We ask which part of such a rule’s
 excess over earnings an earnings-anchored rule removes, on which paths
 of the indices, and how large the saving is under a forecast of the
 indices that states its uncertainty.</p>
-<p>Since April 2011 the triple lock has raised the State Pension each
-April by the highest of prices, earnings growth and 2.5% (prices
-measured by the Retail Prices Index (RPI) in its first year and by the
-Consumer Prices Index (CPI) since), except in April 2022, when the law
-suspended the earnings leg (<a href="#sec-background">Section 2</a>).
-Because it takes the highest of three figures every year, a year in
-which prices or the floor run ahead of earnings raises the pension for
-good, and later rises build on the higher level. The Office for Budget
-Responsibility’s (OBR) long-term projections assume that the triple lock
-raises the pension 0.6 percentage points a year faster than earnings
-<span class="citation" data-cites="obr_lted2026">(<a
-href="#ref-obr_lted2026" role="doc-biblioref">Office for Budget
-Responsibility 2026c</a>)</span>, and the OBR estimates that by 2029-30
-the triple lock will have added £15.5 billion a year to spending
-relative to earnings uprating since its introduction <span
-class="citation" data-cites="obr_frs2025">(<a href="#ref-obr_frs2025"
-role="doc-biblioref">Office for Budget Responsibility
-2025</a>)</span>.</p>
+<p>Since April 2011 governments have raised the State Pension each April
+under the triple lock, by the highest of prices, earnings growth and
+2.5% (prices measured by the Retail Prices Index (RPI) in its first year
+and by the Consumer Prices Index (CPI) since), except in April 2022,
+when Parliament suspended the earnings leg (<a
+href="#sec-background">Section 2</a>). Because the triple lock takes the
+highest of three figures every year, a year in which prices or the floor
+run ahead of earnings raises the pension for good, and later rises build
+on the higher level. The Office for Budget Responsibility’s (OBR)
+long-term projections assume that the triple lock raises the pension 0.6
+percentage points a year faster than earnings <span class="citation"
+data-cites="obr_lted2026">(<a href="#ref-obr_lted2026"
+role="doc-biblioref">Office for Budget Responsibility 2026c</a>)</span>,
+and the OBR estimates that by 2029-30 the triple lock will have added
+£15.5 billion a year to spending relative to earnings uprating since its
+introduction <span class="citation" data-cites="obr_frs2025">(<a
+href="#ref-obr_frs2025" role="doc-biblioref">Office for Budget
+Responsibility 2025</a>)</span>.</p>
 <p>The UK Government announced the adjusted Triple Lock on 29 September
 2026, the day on which the Department for Work and Pensions (DWP)
 published its analysis of the change <span class="citation"
@@ -138,11 +142,11 @@ data-cites="dwp_uprating2026">(<a href="#ref-dwp_uprating2026"
 role="doc-biblioref">Department for Work and Pensions 2026b</a>)</span>,
 and Autumn Budget 2026, delivered on 28 October 2026, confirmed it <span
 class="citation" data-cites="budget2026">(<a href="#ref-budget2026"
-role="doc-biblioref">HM Treasury 2026</a>)</span>. The triple lock
-continues to apply to each uprating up to and including April 2029; from
-April 2030, after a year in which price inflation or the floor exceeds
-earnings growth, the uprating returns the State Pension towards its
-April 2029 value relative to earnings (<a href="#sec-two-rules">Section
+role="doc-biblioref">HM Treasury 2026</a>)</span>. The Government plans
+to keep the triple lock for each uprating up to and including April 2029
+and, from April 2030, after a year in which price inflation or the floor
+exceeds earnings growth, to return the State Pension towards its April
+2029 value relative to earnings (<a href="#sec-two-rules">Section
 3.1</a>). The Budget gives the saving as “Adjusting the Triple Lock is
 estimated to reduce State Pension spending by £15 billion a year by the
 late 2030s, and by £50 billion a year by the late 2040s” <span
@@ -164,15 +168,15 @@ class="citation" data-cites="obr_efo2026oct">(<a
 href="#ref-obr_efo2026oct" role="doc-biblioref">Office for Budget
 Responsibility 2026a, para. 3.54</a>)</span>; we cost the pension change
 alone.</p>
-<p>The adjusted Triple Lock still raises the pension each year by at
-least prices and the floor, but no longer keeps those rises once
-earnings lead again. Here “excess” means the level above an
-earnings-uprated path, the benchmark the adjusted rule itself sets, not
-a judgment about the right level of the pension. The adjusted rule still
-pays above its earnings path while an excess lasts, so its saving is
-less than the triple lock’s whole premium over earnings uprating. We
-estimate the adjusted rule’s effect against the triple lock from 2027-28
-to 2039-40 with PolicyEngine UK <span class="citation"
+<p>Under the adjusted Triple Lock the Government still raises the
+pension each year by at least prices and the floor, but no longer keeps
+those rises once earnings lead again. Here “excess” means the level
+above an earnings-uprated path, the benchmark the adjusted rule itself
+sets, not a judgment about the right level of the pension. The adjusted
+rule still pays above its earnings path while an excess lasts, so its
+saving is less than the triple lock’s whole premium over earnings
+uprating. We estimate the adjusted rule’s effect against the triple lock
+from 2027-28 to 2039-40 with PolicyEngine UK <span class="citation"
 data-cites="ahmadi2026">(<a href="#ref-ahmadi2026"
 role="doc-biblioref">Ahmadi et al. 2026</a>)</span>, a tax-benefit
 microsimulation model, run on the whole survey population. The runs
@@ -209,12 +213,14 @@ data-cites="doan1984 litterman1986">(<a href="#ref-doan1984"
 role="doc-biblioref">Doan et al. 1984</a>; <a href="#ref-litterman1986"
 role="doc-biblioref">Litterman 1986</a>)</span>, with Student-t shocks,
 fitted to the OBR’s forecast errors since 2011 and to the statutory
-outturns before them (<a href="#sec-b1-method">Section 4.4</a>). Third,
-it reports a negative result: two models of the uprating inputs, each
-specified with its pass rule in a time-stamped analysis plan before it
-was scored, failed a test against official forecast vintages, and a
-record of thirteen yearly forecasts tests any such model only weakly.
-The plan follows the logic of a pre-analysis plan <span class="citation"
+outturns before them; it draws CPI and earnings together, with
+correlated shocks and feedback between them (<a
+href="#sec-b1-method">Section 4.4</a>). Third, it reports a negative
+result: two models of the uprating inputs, each specified with its pass
+rule in a time-stamped analysis plan before it was scored, failed a test
+against official forecast vintages, and a record of thirteen yearly
+forecasts tests any such model only weakly. The plan follows the logic
+of a pre-analysis plan <span class="citation"
 data-cites="casey2012 olken2015">(<a href="#ref-casey2012"
 role="doc-biblioref">Casey et al. 2012</a>; <a href="#ref-olken2015"
 role="doc-biblioref">Olken 2015</a>)</span> but is weaker than one: each
@@ -275,7 +281,7 @@ role="doc-biblioref"><em><span class="nocase">Social Security Benefits
 Up-rating Order</span></em> 2011</a>)</span>; the CPI rule would have
 given 3.1%. From 2012, CPI set the rise five times, earnings six times
 and the floor three times; in April 2017 earnings growth equalled the
-floor, so the two tied. In April 2022 the law suspended the earnings
+floor, so the two tied. For April 2022 Parliament suspended the earnings
 leg, whose input was 8.4% on today’s figures, so that year’s rise was
 CPI, 3.1% <span class="citation" data-cites="ssuba2021">(<a
 href="#ref-ssuba2021" role="doc-biblioref"><em><span
@@ -416,12 +422,14 @@ role="doc-biblioref">PolicyEngine 2026c</a>)</span>. Dynamic
 microsimulation models instead project individual life courses,
 including pension entitlements, forward in time <span class="citation"
 data-cites="li2013">(<a href="#ref-li2013" role="doc-biblioref">Li and
-O’Donoghue 2013</a>)</span>; DWP’s costing of the adjusted Triple Lock
-uses one (<a href="#sec-dwp">Appendix B.1</a>). The net saving also
-depends on how many newly entitled pensioners claim Pension Credit, and
-take-up of means-tested benefits responds to the size of the entitlement
-and the cost of claiming <span class="citation"
-data-cites="pudney2006">(<a href="#ref-pudney2006"
+O’Donoghue 2013</a>)</span>; DWP costs the adjusted Triple Lock with
+one, which projects each person’s pension outcomes to the end of the
+century, so its saving to 2049-50 follows the entitlements of each
+cohort as it reaches State Pension age (<a href="#sec-dwp">Appendix
+B.1</a>). The net saving also depends on how many newly entitled
+pensioners claim Pension Credit, and take-up of means-tested benefits
+responds to the size of the entitlement and the cost of claiming <span
+class="citation" data-cites="pudney2006">(<a href="#ref-pudney2006"
 role="doc-biblioref">Pudney et al. 2006</a>)</span>.</p>
 <h2 id="sec-rules">3 Policy rules</h2>
 <h3 id="sec-two-rules">3.1 The two rules</h3>
@@ -433,7 +441,13 @@ growth in average weekly earnings (whole-economy total pay) in May to
 July of the previous year <span class="citation"
 data-cites="ons_kac3">(<a href="#ref-ons_kac3"
 role="doc-biblioref">Office for National Statistics 2026b</a>)</span>,
-and 2.5%. The first two are the uprating, or statutory, inputs, which
+and 2.5%. Average weekly earnings divide the total weekly pay of
+employees in Great Britain, from the ONS’s Monthly Wages and Salaries
+Survey, by the number of employees, so they leave out the self-employed
+and move with the mix of jobs as well as with pay. The law names no
+series; the Government uses this one, total pay including bonuses,
+comparing three months with the same three months a year earlier. The
+CPI and earnings figures are the uprating, or statutory, inputs, which
 ONS publishes to 0.1 point, and the determination year is the year whose
 inputs set the next April’s rise. We write
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mi>t</mi></msub><annotation encoding="application/x-tex">c_t</annotation></semantics></math>
@@ -448,10 +462,10 @@ for the floor; fiscal year
 pays the level set in April
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</p>
 <p>The adjusted Triple Lock follows the triple lock to April 2029. From
-April 2030, the switch, the State Pension rises “by the highest of 2.5%,
-inflation, or the amount required to maintain its value relative to
-earnings as reached in April 2029” <span class="citation"
-data-cites="budget2026">(<a href="#ref-budget2026"
+April 2030, the switch, the Government plans to raise the State Pension
+“by the highest of 2.5%, inflation, or the amount required to maintain
+its value relative to earnings as reached in April 2029” <span
+class="citation" data-cites="budget2026">(<a href="#ref-budget2026"
 role="doc-biblioref">HM Treasury 2026, para. 5.23</a> and Box
 5.A)</span>. With
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>t</mi></msub><annotation encoding="application/x-tex">L_t</annotation></semantics></math>
@@ -464,27 +478,31 @@ grows with May–July earnings,
 <p>The rules can first differ in April 2031, so the saving in 2030-31 is
 zero. Two choices are ours: the rule uses the triple lock’s measures,
 and we round any top-up to the earnings path up to the next 0.1 points.
-In a year when the rule returns towards its earnings path it rises by
-less than earnings, so it needs primary legislation: section 150A of the
-Social Security Administration Act 1992 and section 132A of its Northern
-Ireland counterpart require the basic and new State Pension and the
-Pension Credit standard minimum guarantee to rise at least in line with
-earnings <span class="citation"
-data-cites="ssaa1992_s150a ssaani1992_s132a">(<a
+In a year when the Government returns the pension towards its earnings
+path, the pension rises by less than earnings, so the change needs
+primary legislation: section 150A of the Social Security Administration
+Act 1992 requires the basic and new State Pension, the lower-rate
+Category B and the Category C and D retirement pensions, and the Pension
+Credit standard minimum guarantee to rise at least in line with earnings
+<span class="citation" data-cites="ssaa1992_s150a">(<a
 href="#ref-ssaa1992_s150a" role="doc-biblioref"><em><span>Social
-Security Administration Act</span></em> 1992</a>; <a
-href="#ref-ssaani1992_s132a" role="doc-biblioref"><em><span>Social
-Security Administration (Northern Ireland) Act</span></em>
-1992</a>)</span>.</p>
-<p>An April is earnings-led when earnings growth exceeds the higher of
-CPI and the floor, and price- or floor-led when the higher of CPI and
-the floor exceeds earnings growth; a change of lead is a change between
-the two in consecutive Aprils, and a floor year is one in which May–July
-earnings growth is below 2.5%. The gap is how far the adjusted rule’s
-level falls below the triple lock’s, in log points (hundredths of a
-difference in natural logarithms, close to percentages when small). The
-analysis plan is the public, dated file that specifies each test and
-model (github.com/PolicyEngine/uk-triple-lock, file docs/METHOD.md).</p>
+Security Administration Act</span></em> 1992</a>)</span>, and section
+132A of its Northern Ireland counterpart lets the Department for
+Communities make a corresponding order <span class="citation"
+data-cites="ssaani1992_s132a">(<a href="#ref-ssaani1992_s132a"
+role="doc-biblioref"><em><span>Social Security Administration (Northern
+Ireland) Act</span></em> 1992</a>)</span>.</p>
+<p>We call an April earnings-led when earnings growth exceeds the higher
+of CPI and the floor, and price- or floor-led when the higher of CPI and
+the floor exceeds earnings growth; in an April when the two are equal,
+as in April 2017, neither leads. We call a change between the two in
+consecutive Aprils a change of lead, and a year in which May–July
+earnings growth falls below 2.5% a floor year. The gap measures how far
+the adjusted rule’s level falls below the triple lock’s, in log points
+(hundredths of a difference in natural logarithms, close to percentages
+when small). The analysis plan, a public, dated file, specifies each
+test and model (github.com/PolicyEngine/uk-triple-lock, file
+docs/METHOD.md).</p>
 <h3 id="where-the-saving-comes-from">3.2 Where the saving comes
 from</h3>
 <p>When earnings lead, both rules give the same rise. The rules part
@@ -788,17 +806,28 @@ data-cites="microcosm2026">(<a href="#ref-microcosm2026"
 role="doc-biblioref">PolicyEngine 2026a</a>)</span>. The full runs on a
 sample of the forecast’s paths use policyengine-uk 2.179.1 with a later
 build of that dataset; we rerun the two OBR paths on it and compare the
-sample only with those reruns (<a href="#sec-b1">Section 5.1</a>). We
-use the Enhanced Family Resources Survey, version 1.58.2, only for the
-check against DWP’s caseloads (<a href="#tbl-coverage">Table 8</a>). A
+sample only with those reruns (<a href="#sec-b1">Section 5.1</a>). A
 path’s CPI and earnings growth replace the model’s economic assumptions
 before the data load, so benefit rates, tax thresholds and earnings
-follow it, and every run checks that they do. Only the basic and new
-State Pension differ between the two runs of a path. Under both rules
-the additional State Pension rises with September CPI and State Pension
-age follows the law’s timetable. We model pension-age Housing Benefit
-under current law. We give money in cash terms for the UK unless we say
-otherwise.</p>
+follow it, and every run checks that they do. Rents, council tax and
+self-employment, dividend, property and savings income instead follow
+policyengine-uk’s own projections, the same on every path, and rents and
+council tax stay at their 2032-33 cash amounts from 2033-34 to 2039-40,
+past the last year to which policyengine-uk projects them. Only the
+basic and new State Pension differ between the two runs of a path. Under
+both rules the additional State Pension rises with September CPI and
+State Pension age follows the law’s timetable. Each person’s basic or
+new State Pension stays a fixed share of the full rate: their reported
+amount, up to the data year’s full rate, divided by that rate. Both
+rules therefore change every partial pension by the same percentage as
+the full rate, and any reported amount above it counts as additional
+State Pension. Some reports below the full rate hold pieces that the
+Government raises with CPI, such as SERPS, graduated retirement benefit
+and deferral increments, so the split puts the most the law allows into
+the part the rule changes; other things equal, the gross saving from
+today’s pensioners is an upper bound on what a split by the law’s pieces
+would give. We model pension-age Housing Benefit under current law. We
+give money in cash terms for the UK unless we say otherwise.</p>
 <p>The paper’s repository (github.com/PolicyEngine/uk-triple-lock) holds
 the code, the analysis plan, the stored results (the files of the
 Bayesian forecast, of the results under stated volatility and of the
@@ -840,20 +869,34 @@ decision for each benefit unit, so a household newly entitled under the
 adjusted rule claims only if that decision says it would; Housing
 Benefit and council tax reduction respond only for households already
 receiving them, and passporting from the guarantee credit follows actual
-receipt.</p>
+receipt. The model also applies Pension Credit’s treatment of capital,
+which sets no upper limit but counts capital above a threshold as
+income, and the rule that since 15 May 2019 a couple with one partner
+below State Pension age claims Universal Credit instead of Pension
+Credit or pension-age Housing Benefit, unless the couple held one of
+those awards before then and has kept it, which the model infers from
+reported awards.</p>
 <h3 id="sec-population">4.2 The population in each year</h3>
 <p>The dataset represents households in 2024-25, and each record stands
 for a person of its age in every year. Microcosm calibrates its
-household weights once, in 2025, and through that year every run uses
-the dataset’s own weights. For later years our code rakes those weights
-so that the weighted number of people in each of 70 age and sex cells
-grows as in the ONS’s 2024-based population projection <span
-class="citation" data-cites="ons_npp2024">(<a href="#ref-ons_npp2024"
-role="doc-biblioref">Office for National Statistics 2026e</a>)</span>
-(<a href="#sec-appendix">Appendix B</a>). The rake targets age and sex
-only and recalibrates no other total, such as incomes, benefit caseloads
-or the number of households. The dataset does not top-code ages, so we
-keep every recorded age.</p>
+household weights once, in 2025-26, to targets dated 2025, and through
+that year every run uses the dataset’s own weights. The targets that
+bear on pensioners cover State Pension recipients by type and age and
+State Pension spending, Pension Credit and pension-age Housing Benefit
+caseloads and spending, and income tax by income band <span
+class="citation" data-cites="microcosm2026">(<a
+href="#ref-microcosm2026" role="doc-biblioref">PolicyEngine
+2026a</a>)</span>. <a href="#tbl-coverage">Table 8</a> therefore shows
+how those fitted levels carry into the first year of our runs; of its
+rows, only all-age Housing Benefit has no direct target. From 2026-27
+our code rakes those weights so that the weighted number of people in
+each of 70 age and sex cells grows as in the ONS’s 2024-based population
+projection <span class="citation" data-cites="ons_npp2024">(<a
+href="#ref-ons_npp2024" role="doc-biblioref">Office for National
+Statistics 2026e</a>)</span> (<a href="#sec-appendix">Appendix B</a>).
+The rake targets age and sex only and recalibrates no other total, such
+as incomes, benefit caseloads or the number of households. The dataset
+does not top-code ages, so we keep every recorded age.</p>
 <p>Each person’s State Pension type follows from the date of birth that
 their age implies in each year: those who reach State Pension age before
 6 April 2016 are on the basic State Pension, later cohorts on the new
@@ -862,10 +905,12 @@ role="doc-biblioref"><em><span>Pensions Act</span></em>
 2014</a>)</span>. A record of a given age therefore moves from the basic
 to the new State Pension as later cohorts reach that age. We do not
 simulate deaths, migration or contribution histories, and the dataset
-leaves out pensioners abroad. Records carried forward from today’s
-pensioners may understate the entitlements of people reaching State
-Pension age in the 2030s, most of whom will have spent their whole
-working lives under the new State Pension.</p>
+leaves out pensioners abroad. For people reaching State Pension age in
+the 2030s, records carried forward from today’s pensioners may
+understate the part of the pension that the rule changes: most of them
+will have more qualifying years since April 2016 than today’s pensioners
+have, and each such year adds to the new State Pension up to the full
+rate.</p>
 <h3 id="sec-paths-method">4.3 Paths of prices and earnings</h3>
 <p>The OBR central path uses the OBR’s October 2026 Economic and fiscal
 outlook (EFO), published with the Budget, for calendar years to 2030
@@ -876,16 +921,22 @@ economic determinants after that <span class="citation"
 data-cites="obr_lted2026">(<a href="#ref-obr_lted2026"
 role="doc-biblioref">Office for Budget Responsibility 2026c</a>)</span>,
 which the OBR describes as a projection, not a forecast. We call the
-combination the OBR central path. April 2027’s State Pension rise uses
-the published May–July 2026 earnings growth, 3.9%, and September 2026
-CPI, 3.5% <span class="citation" data-cites="ons_kac3 ons_d7g7">(<a
-href="#ref-ons_kac3" role="doc-biblioref">Office for National Statistics
-2026b</a>, <a href="#ref-ons_d7g7"
-role="doc-biblioref">2026c</a>)</span>. For the Aprils 2028 to 2031 the
-inputs are the OBR’s September-quarter CPI and April–June earnings
-growth; later Aprils use its calendar-year figures. The OBR forecasts
-average earnings on a national-accounts measure, which stands in here
-for May–July average weekly earnings. Both rules share these inputs.</p>
+combination the OBR central path. The OBR conditions its forecast on
+market prices for energy and interest rates, and in the October 2026
+outlook it forecasts that CPI inflation returns to the Bank of England’s
+target as energy prices fall <span class="citation"
+data-cites="obr_efo2026oct">(<a href="#ref-obr_efo2026oct"
+role="doc-biblioref">Office for Budget Responsibility 2026a, paras 2.5,
+2.21</a>)</span>. April 2027’s State Pension rise uses the published
+May–July 2026 earnings growth, 3.9%, and September 2026 CPI, 3.5% <span
+class="citation" data-cites="ons_kac3 ons_d7g7">(<a href="#ref-ons_kac3"
+role="doc-biblioref">Office for National Statistics 2026b</a>, <a
+href="#ref-ons_d7g7" role="doc-biblioref">2026c</a>)</span>. For the
+Aprils 2028 to 2031 the inputs are the OBR’s September-quarter CPI and
+April–June earnings growth; later Aprils use its calendar-year figures.
+The OBR forecasts average earnings on a national-accounts measure, which
+stands in here for May–July average weekly earnings. Both rules share
+these inputs.</p>
 <p>The two earnings scenarios of <a href="#sec-budget">Section 5.3</a>
 average the saving over simulated paths. The paths come from a model of
 monthly changes in the CPI index <span class="citation"
@@ -980,16 +1031,18 @@ forecast and a horizon) one to four years ahead that the record holds,
 55 cells with target years 2011–26; 2026 has one cell, the March 2022
 forecast four years ahead.</p>
 <p>The OBR’s database also holds figures for 2026 from the March 2023,
-March 2024 and March 2025 forecasts, three, two and one years ahead,
-which our error file leaves out; with them the record would have 58
-cells and four for 2026, and we have not refitted the model with them.
-All three under-forecast both 2026 inputs, by between one and three
-points, as does the one cell the record holds, and 2026 keeps a total
-weight of one. The record uses the March forecasts, while the forward
-paths start from the October 2026 forecast with the 2026 inputs known;
-one year ahead, the autumn forecasts’ root mean square errors have been
-smaller than the spring forecasts’ for both inputs, so the record may
-overstate the scale of the first forward shocks.</p>
+March 2024 and March 2025 forecasts, three, two and one years ahead. Our
+error file leaves them out, because it keeps only forecasts with a
+calendar-year outturn, plus the one 2026 cell that completes the March
+2022 forecast’s four horizons; with them the record would have 58 cells
+and four for 2026, and we have not refitted the model with them. All
+three under-forecast both 2026 inputs, by between one and three points,
+as does the one cell the record holds, and 2026 keeps a total weight of
+one. The record uses the March forecasts, while the forward paths start
+from the October 2026 forecast with the 2026 inputs known; one year
+ahead, the autumn forecasts’ root mean square errors have been smaller
+than the spring forecasts’ for both inputs, so the record may overstate
+the scale of the first forward shocks.</p>
 <p>An origin’s errors are the process started from zero at the origin,
 so each cell’s residual, its error less
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Φ</mi><annotation encoding="application/x-tex">\Phi</annotation></semantics></math>
@@ -1163,10 +1216,10 @@ id="estimation-and-the-convergence-gate">Estimation and the convergence
 gate</h4>
 <p>We sample the posterior with the No-U-Turn sampler <span
 class="citation" data-cites="hoffman2014">(<a href="#ref-hoffman2014"
-role="doc-biblioref">Hoffman and Gelman 2014</a>)</span>, a Markov chain
-Monte Carlo method, in NumPyro, four chains of 1,500 warm-up and 2,500
-kept iterations. The analysis plan sets one hard gate, on the sampler’s
-convergence diagnostics <span class="citation"
+role="doc-biblioref">Hoffman and Gelman 2014</a>)</span>, the Markov
+chain Monte Carlo method that Stan also uses, in NumPyro, four chains of
+1,500 warm-up and 2,500 kept iterations. The analysis plan sets one hard
+gate, on the sampler’s convergence diagnostics <span class="citation"
 data-cites="vehtari2021">(<a href="#ref-vehtari2021"
 role="doc-biblioref">Vehtari et al. 2021</a>)</span>, and says that if
 the gate is unmet after one rerun the model reports no headline. As
@@ -1499,15 +1552,15 @@ specified after seeing every other run, one with the bound on
 imposed by a change of variables and one with a fitted, persistent
 volatility in place of the Student-t shock, lie within that range (<a
 href="#sec-b1-appendix">Appendix D</a>).</p>
-<p>Second, the measure. The OBR forecasts calendar-year growth, while
-the rules use September CPI and May–July earnings, so the record’s
-errors include how far the statutory inputs differ from calendar-year
-outturns. Fitting the model to calendar-basis errors lowers the median
-by £2.5bn, and by £2.8bn against a statutory fit on the same cells, so
-about that much of the median comes from that difference. Adding it back
-as a separately estimated term that does not persist from year to year
-gives £10.6bn, above the headline, so the attribution depends on how
-that difference is modelled.</p>
+<p>Second, the measure. The OBR’s forecast record holds calendar-year
+growth, while the rules use September CPI and May–July earnings, so the
+record’s errors include how far the statutory inputs differ from
+calendar-year outturns. Fitting the model to calendar-basis errors
+lowers the median by £2.5bn, and by £2.8bn against a statutory fit on
+the same cells, so about that much of the median comes from that
+difference. Adding it back as a separately estimated term that does not
+persist from year to year gives £10.6bn, above the headline, so the
+attribution depends on how that difference is modelled.</p>
 <p>Third, the lower tail. The model’s shocks are symmetric around a
 centre within about a point of the floor, so May–July earnings growth,
 the input that decides whether an April is earnings-led, falls below
@@ -1572,7 +1625,9 @@ median, and the three are not exclusive; we have not run them together.
 We designed the model after two others failed their tests; it is the
 seventh model set against the same short record, and we report its
 checks and apply no pass rule (<a href="#sec-b1-method">Section
-4.4</a>).</p>
+4.4</a>). We have not tested further signals, such as the latest ONS
+readings at each forecast date or HM Treasury’s average of independent
+forecasts, which a record this short could test only weakly.</p>
 <h3 id="sec-budget">5.3 Robustness: four scenarios and stated
 volatility</h3>
 <p><a href="#tbl-scenarios">Table 4</a> gives the reduction in State
@@ -1978,14 +2033,16 @@ net on the OBR long-term path in the final year, £ billion.</p>
 </table>
 <div class="table-note">
 <p><em>Note:</em> Offsets are signed to sum to the net saving; figures
-may not sum because of rounding.</p>
+may not sum because of rounding. Other taxes and benefits include
+Universal Credit, capital gains tax and the TV licence.</p>
 </div>
 <h3 id="sec-incomes">5.7 Who has less income</h3>
 <p>The household results come from the same runs. The model recalculates
-every pensioner’s State Pension and, with it, their income tax, Pension
-Credit, Housing Benefit, council tax reduction and Winter Fuel Payment.
-We report them on the OBR long-term path, the larger of the two OBR
-runs, and give the poverty changes on the OBR central path and the two
+every pensioner’s State Pension and, with it, their income tax and
+capital gains tax, Pension Credit, Housing Benefit, council tax
+reduction, Universal Credit, Winter Fuel Payment and TV licence. We
+report them on the OBR long-term path, the larger of the two OBR runs,
+and give the poverty changes on the OBR central path and the two
 simulated paths picked by their gap beside it. Cash and percentage
 changes in income scale roughly with the gap in the pension; poverty
 rates do not.</p>
@@ -2013,7 +2070,7 @@ one ends with a higher income because of a threshold.</p>
 <p>On the OBR central path, where the pension gap is small, no poverty
 measure changes by more than 0.03 percentage points. On the OBR
 long-term path pensioner poverty after housing costs is 0.70 points
-higher against the fixed line and 0.75 points higher against the
+higher against the absolute line and 0.75 points higher against the
 relative one, and on the simulated path near the 90th percentile of the
 gap up to 1.52 points higher (<a href="#tbl-poverty">Table 7</a>).
 Pensioners here are people over State Pension age.</p>
@@ -2023,15 +2080,15 @@ after housing costs under the triple lock is 10.9% in 2027-28, the first
 year of the runs, against about 14% in DWP’s modelling for 2024-25, also
 for people above State Pension age <span class="citation"
 data-cites="dwp_uprating2026">(<a href="#ref-dwp_uprating2026"
-role="doc-biblioref">Department for Work and Pensions 2026b</a>)</span>;
-Households Below Average Income statistics instead count people in
-pensioner families.</p>
+role="doc-biblioref">Department for Work and Pensions
+2026b</a>)</span>.</p>
 <p>Poverty among everyone changes much less, and relative poverty among
 everyone falls: the relative line is 60% of median income in each run,
 and the lower pension lowers the median, so fewer people of working age
-fall below the line. The fixed line, uprated with each path’s CPI,
-differs between paths and from the official absolute measure, which DWP
-anchors in 2010-11.</p>
+fall below the line. The absolute line takes 60% of the 2024-25 median,
+the reference year DWP now uses for its absolute measure, and rises with
+each path’s CPI, where DWP uses variants of CPI, so it differs between
+paths and from the official measure.</p>
 <p>Pension Credit makes up much of a lower pension for pensioners on the
 guarantee credit, but not for those just above it, nor for those
 entitled who do not claim. These household results hold the Pension
@@ -2081,7 +2138,7 @@ adjusted Triple Lock, points.</p>
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">Pensioners, fixed line</td>
+<td style="text-align: left;">Pensioners, absolute line</td>
 <td style="text-align: right;">6.73</td>
 <td style="text-align: right;">7.43</td>
 <td style="text-align: right;">0.01</td>
@@ -2099,7 +2156,7 @@ adjusted Triple Lock, points.</p>
 <td style="text-align: right;">0.93</td>
 </tr>
 <tr>
-<td style="text-align: left;">Everyone, fixed line</td>
+<td style="text-align: left;">Everyone, absolute line</td>
 <td style="text-align: right;">15.89</td>
 <td style="text-align: right;">16.06</td>
 <td style="text-align: right;">0.00</td>
@@ -2119,10 +2176,10 @@ adjusted Triple Lock, points.</p>
 </tbody>
 </table>
 <div class="table-note">
-<p><em>Note:</em> Levels are for the OBR long-term path. Fixed line: 60%
-of the 2024-25 median uprated by each path’s CPI. Relative: 60% of the
-median in the same run. Single runs, Pension Credit guarantee linked to
-earnings under both rules.</p>
+<p><em>Note:</em> Levels are for the OBR long-term path. Absolute line:
+60% of the 2024-25 median, uprated by each path’s CPI. Relative: 60% of
+the median in the same run. Single runs, Pension Credit guarantee linked
+to earnings under both rules.</p>
 </div>
 <h2 id="sec-conclusion">6 Conclusion</h2>
 <p>The adjusted Triple Lock still raises the pension each year by at
@@ -2158,7 +2215,7 @@ part of it. On the OBR long-term path, whose gross saving is £10.9bn,
 those that lose have £801 a year less on average; on paths near the
 forecast’s median saving, in full runs on a sample of paths, the figure
 is £681. Pensioner poverty after housing costs rises by 0.70 percentage
-points against the fixed line and 0.75 against the relative one, in a
+points against the absolute line and 0.75 against the relative one, in a
 single run whose poverty levels we have not benchmarked (<a
 href="#sec-incomes">Section 5.7</a>). Both results hold the Pension
 Credit guarantee linked to earnings; if it instead followed each rule’s
@@ -2808,15 +2865,15 @@ incentives of younger household members mainly through an income effect,
 which we do not model.</p>
 <p>For later years PolicyEngine UK would scale every household weight by
 the ONS’s growth in the total population. Our code replaces that step.
-In each year after 2025 it rakes the 2025 household weights, by a
-bounded calibration that minimises their relative entropy and keeps each
-weight between 0.2 and 5 times its 2025 value. The weighted number of
-people in each of 70 age and sex cells (five-year bands under 60, single
-years from 60 to 79, then 80 to 84, 85 to 89 and 90 and over) then grows
-from its 2025 level as in the ONS’s 2024-based population projection,
-with each fiscal year taking three quarters of the mid-year population
-of its first year and a quarter of the next (<a
-href="#sec-population">Section 4.2</a>).</p>
+From 2026-27 it rakes the 2025-26 household weights, by a bounded
+calibration that minimises their relative entropy and keeps each weight
+between 0.2 and 5 times its 2025-26 value. The weighted number of people
+in each of 70 age and sex cells (five-year bands under 60, single years
+from 60 to 79, then 80 to 84, 85 to 89 and 90 and over) then grows from
+its 2025-26 level as in the ONS’s 2024-based population projection, with
+each fiscal year taking three quarters of the mid-year population of its
+first year and a quarter of the next (<a href="#sec-population">Section
+4.2</a>).</p>
 <p>In each April since 2022 the Pension Credit guarantee has risen by
 the same percentage as the State Pension, as in April 2023, when both
 rose by 10.1% against earnings growth of 5.5% <span class="citation"
@@ -2844,23 +2901,13 @@ role="doc-biblioref">Department for Work and Pensions
 <p><span id="tbl-coverage"></span><strong>Table 8</strong>: Our data
 against DWP’s Spring Forecast 2026, Great Britain.</p>
 </div>
-<table style="width:100%;">
-<colgroup>
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-<col style="width: 16%" />
-</colgroup>
+<table>
 <thead>
 <tr>
 <th style="text-align: left;">2026-27</th>
 <th style="text-align: right;">DWP</th>
 <th style="text-align: right;">Microcosm: Value</th>
 <th style="text-align: right;">Microcosm: % of DWP</th>
-<th style="text-align: right;">Enhanced FRS 1.58.2: Value</th>
-<th style="text-align: right;">Enhanced FRS 1.58.2: % of DWP</th>
 </tr>
 </thead>
 <tbody>
@@ -2870,56 +2917,42 @@ against DWP’s Spring Forecast 2026, Great Britain.</p>
 <td style="text-align: right;">148.3</td>
 <td style="text-align: right;">144.8</td>
 <td style="text-align: right;">98%</td>
-<td style="text-align: right;">124.8</td>
-<td style="text-align: right;">84%</td>
 </tr>
 <tr>
 <td style="text-align: left;">Basic and new State Pension (a) (£bn)</td>
 <td style="text-align: right;">131.0</td>
 <td style="text-align: right;">123.1</td>
 <td style="text-align: right;">94%</td>
-<td style="text-align: right;">110.6</td>
-<td style="text-align: right;">84%</td>
 </tr>
 <tr>
 <td style="text-align: left;">State Pension recipients (m)</td>
 <td style="text-align: right;">12.15</td>
 <td style="text-align: right;">12.06</td>
 <td style="text-align: right;">99%</td>
-<td style="text-align: right;">11.07</td>
-<td style="text-align: right;">91%</td>
 </tr>
 <tr>
 <td style="text-align: left;">Pension Credit (£bn)</td>
 <td style="text-align: right;">6.1</td>
 <td style="text-align: right;">6.4</td>
 <td style="text-align: right;">105%</td>
-<td style="text-align: right;">7.0</td>
-<td style="text-align: right;">116%</td>
 </tr>
 <tr>
 <td style="text-align: left;">Pension Credit claims (m)</td>
 <td style="text-align: right;">1.31</td>
 <td style="text-align: right;">1.39</td>
 <td style="text-align: right;">106%</td>
-<td style="text-align: right;">1.46</td>
-<td style="text-align: right;">112%</td>
 </tr>
 <tr>
 <td style="text-align: left;">Housing Benefit, all ages (b) (£bn)</td>
 <td style="text-align: right;">12.5</td>
 <td style="text-align: right;">9.3</td>
 <td style="text-align: right;">74%</td>
-<td style="text-align: right;">8.2</td>
-<td style="text-align: right;">66%</td>
 </tr>
 <tr>
 <td style="text-align: left;">Housing Benefit, pension age (£bn)</td>
 <td style="text-align: right;">7.3</td>
 <td style="text-align: right;">7.2</td>
 <td style="text-align: right;">99%</td>
-<td style="text-align: right;">7.6</td>
-<td style="text-align: right;">104%</td>
 </tr>
 <tr>
 <td style="text-align: left;">Housing Benefit claims, pension age
@@ -2927,15 +2960,12 @@ against DWP’s Spring Forecast 2026, Great Britain.</p>
 <td style="text-align: right;">1.08</td>
 <td style="text-align: right;">1.09</td>
 <td style="text-align: right;">100%</td>
-<td style="text-align: right;">1.11</td>
-<td style="text-align: right;">103%</td>
 </tr>
 </tbody>
 </table>
 <div class="table-note">
-<p><em>Note:</em> Microcosm underlies every result; the Enhanced FRS is
-a check. Claims count benefit units. (a) DWP includes payments abroad.
-(b) Excludes Universal Credit housing costs.</p>
+<p><em>Note:</em> Claims count benefit units. (a) DWP includes payments
+abroad. (b) Excludes Universal Credit housing costs.</p>
 </div>
 <h3 id="sec-dwp">B.1 The reconciliation with DWP’s costing</h3>
 <p>DWP’s method note says that “Pensim3 uses administrative and survey
@@ -2963,11 +2993,12 @@ href="#sec-population">Section 4.2</a>). Our survey’s spending on the
 basic and new State Pension, the base the saving scales with, is 94% of
 DWP’s forecast for 2026-27 (<a href="#tbl-coverage">Table 8</a>), but
 that ratio compares our Great Britain base with a DWP base that includes
-State Pensions paid abroad, which DWP’s Great Britain costing leaves
-out. On total State Pension excluding payments abroad our survey matches
-98% of DWP’s forecast, so the like-for-like ratio for the basic and new
-State Pension lies between 0.94 and about 0.98. Since the gross saving
-is close to
+State Pensions paid abroad. DWP’s costing covers Great Britain, which
+suggests that it leaves them out. On total State Pension excluding
+payments abroad our survey matches 98% of DWP’s forecast, so the
+like-for-like ratio for the basic and new State Pension is 0.94 if DWP’s
+costing includes payments abroad and about 0.98 if it leaves them out.
+Since the gross saving is close to
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msup><mi>e</mi><mrow><mi>−</mi><msub><mi>G</mi><mi>t</mi></msub></mrow></msup><mo stretchy="false" form="postfix">)</mo><msubsup><mi>B</mi><mi>t</mi><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">L</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">(1 - e^{-G_t})B^{\mathrm{TL}}_t</annotation></semantics></math>,
 scaling our base to DWP’s raises the Great Britain figures in proportion
 (<a href="#sec-budget">Section 5.3</a>).</p>
@@ -4015,7 +4046,8 @@ the floor</td>
 <td style="text-align: right;">63.9</td>
 </tr>
 <tr>
-<td style="text-align: left;">Changes of lead per four-year window</td>
+<td style="text-align: left;">Changes of lead between CPI and earnings,
+ignoring the floor, per four-year window</td>
 <td style="text-align: right;">1.62</td>
 <td style="text-align: right;">1.00</td>
 <td style="text-align: right;">0.23 to 1.92</td>
@@ -4427,18 +4459,15 @@ adjusted rule in 2039-40 because of a cliff: the lower pension takes the
 tenant onto the guarantee credit, which passports maximum Housing
 Benefit, £1,334 a year more, and full council tax reduction, and
 together with less income tax these more than make up the lower pension.
-The survey-wide results cannot reproduce such a gain, because there
-Housing Benefit and council tax reduction respond only for households
-already receiving them (<a href="#sec-model">Section 4.1</a>). The older
-pensioner on the basic State Pension (d) receives the guarantee credit
-under both rules: extra guarantee credit makes up the lower pension in
-full, but they receive £272 less savings credit. Whether (a) and (c)
-reach the guarantee credit depends on the conventions: if the Pension
-Credit guarantee instead rose by the same percentage as the State
-Pension under each rule, if the personal allowance were higher or if a
-successor to the Pension Tax Allowance removed their income tax, they
-would be less likely to cross it, and (a) and (c) would lose the income
-tax offset.</p>
+The older pensioner on the basic State Pension (d) receives the
+guarantee credit under both rules: extra guarantee credit makes up the
+lower pension in full, but they receive £272 less savings credit.
+Whether (a) and (c) reach the guarantee credit depends on the
+conventions: if the Pension Credit guarantee instead rose by the same
+percentage as the State Pension under each rule, if the personal
+allowance were higher or if a successor to the Pension Tax Allowance
+removed their income tax, they would be less likely to cross it, and (a)
+and (c) would lose the income tax offset.</p>
 <div class="table-caption">
 <p><span id="tbl-pensioners"></span><strong>Table 19</strong>: Example
 pensioners on the model path near the median gap, final year: change in
@@ -4533,11 +4562,11 @@ basic State Pension, rents from the council at £120 a week.</p>
 </div>
 <figure id="fig-pensioners">
 <img src="index_files/figure-html/fig-pensioners-output-1.png"
-alt="Figure 9: Benefits make up a varying share of the lower pension, depending on each pensioner’s thresholds. Change in State Pension (bars) and in net income (line), £ a year, model path near the median gap; y-axes differ." />
+alt="Figure 9: Benefits make up a varying share of the lower pension, depending on each pensioner’s thresholds. Change in State Pension (bars) and in net income (line), £ a year, model path near the median gap." />
 <figcaption aria-hidden="true"><strong>Figure 9</strong>: Benefits make
 up a varying share of the lower pension, depending on each pensioner’s
 thresholds. Change in State Pension (bars) and in net income (line), £ a
-year, model path near the median gap; y-axes differ.</figcaption>
+year, model path near the median gap.</figcaption>
 </figure>
 </body>
 </html>
