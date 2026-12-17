@@ -17,7 +17,7 @@ import plotly.io as pio
 
 # ── Colours: PolicyEngine design tokens (@policyengine/ui-kit theme.css) ──
 # One colour per concept on every figure, from the five chart tokens and the teal and slate scales. The two rules are
-# dark blue against teal; the two inputs are blue (CPI) against dark teal (earnings); OBR paths are slate.
+# dark blue against teal; the two inputs are blue (CPI) against dark teal (earnings); the OBR central and premium paths are slate.
 
 TEAL = "#319795"  # --chart-1, teal-500
 BLUE = "#0EA5E9"  # --chart-2
@@ -37,7 +37,7 @@ BAND_INNER = "#4FD1C5"  # middle 50% of paths: teal-300
 AVERAGE = "#234E52"  # median or average across paths: teal-800
 MEDIAN = AVERAGE
 CENTRAL = SLATE  # the OBR central path (dashed)
-WEDGE = "#344054"  # the OBR long-term path: gray-700 (dash-dot)
+WEDGE = "#344054"  # the premium path: gray-700 (dash-dot)
 OFFSET = "#CBD5E1"  # what shrinks a saving: slate-300
 GAIN = TEAL  # what adds to a saving
 ERROR = "#344054"  # Monte Carlo error whiskers: gray-700
