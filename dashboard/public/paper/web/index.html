@@ -839,14 +839,15 @@ increments, and the split puts them in the part the rule changes;
 holding reported amounts, types, eligibility and weights fixed, the
 gross saving from today’s pensioners is therefore an upper bound on what
 a split by the law’s pieces would give.</p>
-<p>The runs keep pensioners’ help with rent in Housing Benefit, except
-for couples excluded by the rule on partners below State Pension age
-described below. Housing Benefit’s pension-age allowances rise with each
-path’s CPI in the runs on policyengine-uk 2.151.0. In the runs on
-2.179.1 they follow the Pension Credit guarantee, which rises with
-earnings: our code sets them to the guarantee plus the maximum Savings
-Credit where the claimant or partner reached State Pension age before 1
-April 2021, and to the guarantee alone otherwise.</p>
+<p>In the runs, pensioners’ help with rent generally stays in Housing
+Benefit; some couples with one partner below State Pension age, and some
+pensioners moved off Working Tax Credit, can get Universal Credit
+instead. Housing Benefit’s pension-age allowances rise with each path’s
+CPI in the runs on policyengine-uk 2.151.0. In the runs on 2.179.1 they
+follow the Pension Credit guarantee, which rises with earnings: our code
+sets them to the guarantee plus the maximum Savings Credit where the
+claimant or partner reached State Pension age before 1 April 2021, and
+to the guarantee alone otherwise.</p>
 <p>We give money in cash terms for the UK unless we say otherwise.</p>
 <p>The paper’s repository (github.com/PolicyEngine/uk-triple-lock) holds
 the code, the analysis plan, the stored results (the files of the
@@ -898,9 +899,10 @@ though it may qualify for Universal Credit. The rule does not apply to a
 couple that was entitled to either benefit on 14 May 2019 and has stayed
 entitled to one of them as the same couple. Since June 2024 some such
 couples can also keep that protection after a notice to move to
-Universal Credit, by claiming again within three months of an award
-ending (SI 2019/37, as amended by SI 2024/604). The model infers the
-protection from ages and reported awards.</p>
+Universal Credit, by claiming again, if they qualify, within three
+months of their Universal Credit or Housing Benefit award ending (SI
+2019/37, as amended by SI 2024/604). The model infers the protection
+from ages and reported awards.</p>
 <h3 id="sec-population">4.2 The population in each year</h3>
 <p>The dataset represents households in 2024-25, and each record stands
 for a person of its age in every year. Microcosm calibrates its
