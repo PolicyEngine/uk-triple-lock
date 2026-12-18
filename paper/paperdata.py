@@ -188,7 +188,7 @@ PATH_IDS = [p["id"] for p in TRAJ["paths"]]
 
 def path(pid):
     """A full run on one path: the trajectories block's paths (the central run with its example households, a random
-    draw and two simulated paths picked for the size of their final-year gap), or the OBR long-term path ("wedge"),
+    draw and two simulated paths picked for the size of their final-year gap), or the premium path, the central path with the OBR's long-term premium ("wedge"),
     which carries no example households."""
     if pid == "wedge":
         return {"id": "wedge", **R["scenario_envelope"]["obr_wedge"]["run"]}
@@ -317,7 +317,7 @@ ENVELOPE = R["scenario_envelope"]
 def scenarios(years):
     """The four scenarios of the envelope, each {key, name, kind, values: {year: (gross, net, gross_pm, net_pm)}}.
 
-    The OBR central path and the OBR long-term path are single full runs (no Monte Carlo error). The two earnings
+    The OBR central path and the premium path are single full runs (no Monte Carlo error). The two earnings
     scenarios are averages over the same 160 simulated draws with calendar earnings growth moved from a given year;
     their margin is the file's 95% Monte Carlo error, which measures path sampling only. None is a probability
     interval, and no average of the unshifted draws is published (the registered rule withdrew it)."""
@@ -326,7 +326,7 @@ def scenarios(years):
     out.append({"key": "central", "name": "OBR central path", "kind": "single run",
                 "values": {y: (c[str(y)]["gross"], c[str(y)]["net"], None, None) for y in years}})
     w = ENVELOPE["obr_wedge"]["run"]["saving_bn"]
-    out.append({"key": "wedge", "name": "OBR long-term path", "kind": "single run",
+    out.append({"key": "wedge", "name": "Premium path", "kind": "single run",
                 "values": {y: (w[str(y)]["gross"], w[str(y)]["net"], None, None) for y in years}})
     for sid, sc in sorted(EARNINGS.items(), key=lambda kv: kv[1]["calendar_earnings_delta"]):
         d = sc["calendar_earnings_delta"]
@@ -375,7 +375,6 @@ V2 = {
     "policyengine_uk": BUNDLE["model_version"],
     "policyengine_core": BUNDLE["core_version"],
     "microcosm": PROV["datasets"]["primary"].split("@")[1],     # the national cut's build hash
-    "efrs": PROV["datasets"]["sensitivity"].split("@")[1],      # Enhanced FRS, coverage check only
     "anchor_year": str(BUNDLE["ageing_anchor"]["year"]),         # the data's calibration year
     "households": R["coverage"]["datasets"]["primary"]["records"]["households"],
     "mean_path_pp": num(100 * abs(next(iter(R["scenario_envelope"]["paired_earnings_mean_paths"]["scenarios"].values()))
@@ -883,7 +882,7 @@ def history_excess():
 
 
 def wedge_split():
-    """The OBR long-term path's G in the final year as the central path's gap plus the log excess of the OBR's
+    """The premium path's G in the final year as the central path's gap plus the log excess of the OBR's
     long-term triple-lock rate over May-July earnings from April 2032, and the range of that yearly excess once the
     premium is fully in (April 2034 on)."""
     rows = path_rows(path("wedge"))
@@ -1085,7 +1084,7 @@ def floor_years_distinct(test="A"):
 
 
 def wedge_from(first=SWITCH + 1, full_from=2034):
-    """The OBR long-term path with the premium paid in full from April ``first`` instead of phased in from April 2032:
+    """The premium path with the premium paid in full from April ``first`` instead of phased in from April 2032:
     the triple lock pays the higher of its own rate on the path and May-July earnings plus the full premium (the path's
     own premium once fully in, to the rule's 0.1 point) in the Aprils from ``first`` until the path's premium is fully
     in (``full_from``), and the path's own rates from then on, so only the start date changes; the adjusted rule as on

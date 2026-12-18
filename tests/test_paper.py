@@ -912,3 +912,25 @@ def test_full_run_headline_is_coherent():
     assert abs(fr["pooled"] - D.NET_FULL["ratio"]) < 1e-12
     src = QMD.read_text()
     assert "bn(FR_NET, 1)" in src and "gbp(FR_LOSS)" in src
+
+
+# ── Funder credit ────────────────────────────────────────────────────────
+
+# The Nuffield Foundation's shorter acknowledgement, word for word (Guide for grant-holders, July 2025, section 3.4,
+# which allows it in journal articles). Vahid, 18 December 2026: the paper carries it.
+NUFFIELD_CREDIT = ("This project has been funded by the Nuffield Foundation, but the views expressed are those of the "
+                   "authors and not necessarily the Foundation. Visit nuffieldfoundation.org")
+
+
+def test_both_copies_credit_the_nuffield_foundation_word_for_word():
+    """The web copy prints the credit once, under the authors; the PDF's title footnote prints the same text, which
+    paper/latex/build.py writes into title.tex from one constant (title.tex is a build file, not committed)."""
+    html = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", manuscript()))
+    assert html.count(NUFFIELD_CREDIT) == 1
+    header = manuscript().split("</header>")[0]
+    assert '<p class="funding">' in header and 'href="https://www.nuffieldfoundation.org/"' in header
+    build = (PAPER_SRC / "latex" / "build.py").read_text()
+    constant = re.search(r"^FUNDING_CREDIT = \((.*?)\)$", build, re.S | re.M).group(1)
+    assert "".join(re.findall(r'"([^"]*)"', constant)) == NUFFIELD_CREDIT
+    assert "\\newcommand{{\\\\fundingcredit}}" in build
+    assert "discussions. \\fundingcredit}" in (PAPER_SRC / "latex" / "main.tex").read_text()
