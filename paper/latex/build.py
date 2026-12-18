@@ -42,6 +42,13 @@ def abstract_of(qmd_text):
 
 ABSTRACT = abstract_of(QMD.read_text())
 
+# The Nuffield Foundation funds this work. Its Guide for grant-holders (July 2025, section 3.4) asks every output to
+# acknowledge it, and allows its shorter text in journal articles. Word for word; don't edit it. The PDF prints it in
+# the title footnote and the web copy under the authors.
+FUNDING_CREDIT = ("This project has been funded by the Nuffield Foundation, but the views expressed are those of the "
+                  "authors and not necessarily the Foundation. Visit nuffieldfoundation.org")
+FUNDING_URL = "https://www.nuffieldfoundation.org/"
+
 
 def _no_mathjax():
     """kaleido 0.2 prints a 'Loading [MathJax]' box into the first exported PDF; the figures use no LaTeX."""
@@ -71,8 +78,11 @@ def write_title(qmd_text):
     # metadata keeps it on one line.
     title = title.replace(": ", ":\\texorpdfstring{\\\\}{ }", 1)
     subtitle = latex_escape(front_matter_field(qmd_text, "subtitle"))
+    link = "\\href{" + FUNDING_URL + "}{nuffieldfoundation.org}"
+    credit = latex_escape(FUNDING_CREDIT).replace("nuffieldfoundation.org", link)
     (HERE / "title.tex").write_text(f"\\newcommand{{\\papertitle}}{{{title}}}\n"
-                                    f"\\newcommand{{\\papersubtitle}}{{{subtitle}}}\n")
+                                    f"\\newcommand{{\\papersubtitle}}{{{subtitle}}}\n"
+                                    f"\\newcommand{{\\fundingcredit}}{{{credit}}}\n")
 
 
 def write_keywords():
@@ -523,6 +533,10 @@ def write_html(qmd_text, md):
                     "--toc-depth=2", "--citeproc", f"--bibliography={PAPER / 'references.bib'}", "--mathml",
                     "--css=pe-tokens.css", "--css=pe-paper.css", *meta, "-o", str(OUT / "index.html")],
                    input=md, text=True, check=True)
+    page = (OUT / "index.html").read_text()
+    credit = FUNDING_CREDIT.replace("nuffieldfoundation.org", f'<a href="{FUNDING_URL}">nuffieldfoundation.org</a>')
+    assert page.count("</header>") == 1
+    (OUT / "index.html").write_text(page.replace("</header>", f'<p class="funding">{credit}</p>\n</header>', 1))
     for css in ("pe-tokens.css", "pe-paper.css"):
         shutil.copy(PAPER / css, OUT / css)
 
