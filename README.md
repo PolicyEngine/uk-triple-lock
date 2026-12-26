@@ -21,7 +21,7 @@ The forecast was designed after the registered path models failed their tests. T
 
 The paper's source is `paper/index.qmd`, built by `paper/render.sh`. Its figures come from `data/results.json`, `data/b1/` (the Bayesian forecast and the full runs), `data/v1/` and `data/c4/` through `paper/paperdata.py`. `tests/test_paper.py` checks the paper against these files.
 
-This project has been funded by the Nuffield Foundation, but the views expressed are those of the authors and not necessarily the Foundation. Visit [nuffieldfoundation.org](https://www.nuffieldfoundation.org/).
+This project has been funded by the Nuffield Foundation, but the views expressed are those of the authors and not necessarily the Foundation. Visit [nuffieldfoundation.org](https://www.nuffieldfoundation.org/)
 
 ## The post-Budget release (October 2026)
 
