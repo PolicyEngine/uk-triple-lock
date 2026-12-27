@@ -8,7 +8,7 @@ In his speech to Labour's conference on 29 September 2026, Andy Burnham said he 
 
 ## Working paper (November 2026)
 
-**Vahid Ahmadi and Max Ghenis, "Pension indexation under forecast uncertainty: the fiscal saving from reforming the UK triple lock"** ([web](https://www.policyengine.org/uk/triple-lock/paper/), [PDF](dashboard/public/paper/web/index.pdf)).
+**Vahid Ahmadi and Max Ghenis, "Pension indexation under forecast uncertainty: the fiscal saving from reforming the UK triple lock"** ([web](https://www.policyengine.org/uk/triple-lock/paper), [PDF](dashboard/public/paper/web/index.pdf)).
 
 The paper estimates the saving from the adjusted Triple Lock under forecast uncertainty. It sets the scenarios below beside a Bayesian forecast of the uprating inputs, fitted to the OBR's past forecast errors. Its 2039-40 figures (UK, cash):
 
