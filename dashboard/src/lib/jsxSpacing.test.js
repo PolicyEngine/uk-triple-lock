@@ -1,8 +1,9 @@
 // @vitest-environment node
 /**
- * The build compiler (Next's SWC) drops the space after a `{value}` when the text that follows wraps onto the next
- * source line and contains an HTML entity such as &apos; ("From April {year} the pension ... OBR&apos;s" renders as
- * "From April 2030the pension"). Vitest's own transform does not have the bug, so the component tests cannot see it.
+ * Next's SWC compiler dropped the space after a `{value}` when the text that follows wraps onto the next source line
+ * and contains an HTML entity such as &apos; ("From April {year} the pension ... OBR&apos;s" rendered as "From April
+ * 2030the pension"). Next 16.2.6 had the bug and 16.5.3 does not. Vitest's own transform never had it, so the
+ * component tests would not see it come back.
  *
  * This compiles every component with SWC twice, once as written and once with each entity replaced by the character
  * it stands for, and requires the two outputs to match. Where they differ, write the space as {" "}.
@@ -52,11 +53,11 @@ describe("JSX text compiles the same with and without HTML entities", () => {
     expect.fail(`SWC drops a space in ${file}; write it as {" "}:\n${diffs.filter(Boolean).slice(0, 5).join("\n")}`);
   });
 
-  it("catches the bug it guards against", async () => {
-    const buggy = "export const A = ({ y }) => <p>\n  From April {y} the pension rises,\n  as the OBR&apos;s path.\n</p>;";
-    const fixed = buggy.replace("{y} the", '{y}{" "}\n  the');
+  it("keeps the space in the case that used to lose it", async () => {
+    const wrapped = "export const A = ({ y }) => <p>\n  From April {y} the pension rises,\n  as the OBR&apos;s path.\n</p>;";
+    const fixed = wrapped.replace("{y} the", '{y}{" "}\n  the');
     const decode = (s) => s.replace("&apos;", "'");
-    expect(await compile(buggy, "a.jsx")).not.toBe(await compile(decode(buggy), "a.jsx"));
+    expect(await compile(wrapped, "a.jsx")).toBe(await compile(decode(wrapped), "a.jsx"));
     expect(await compile(fixed, "a.jsx")).toBe(await compile(decode(fixed), "a.jsx"));
   });
 });
