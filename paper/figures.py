@@ -21,14 +21,14 @@ FIGS = []  # figures built since the build last cleared it
 
 BINDING = {"cpi": S.CPI, "earnings": S.EARN, "floor": S.FLOOR}
 BINDING_NAME = {"cpi": "Set by CPI", "earnings": "Set by earnings", "floor": f"Set by the {D.FLOOR_TEXT} floor"}
-# Greys for the two OBR paths, teals for the simulated paths, each with a dash of its own.
+# Greys for the OBR central path and the premium path, teals for the simulated paths, each with a dash of its own.
 PATH_STYLE = {"central": (S.CENTRAL, "dash"), "wedge": (S.WEDGE, "dashdot"), "random": (S.BLUE, "dot"),
               "monthly_p50": (S.TEAL, "solid"), "monthly_p90": (S.DARK_BLUE, "solid")}
-# The two OBR scenarios and the three simulated paths run in full: one drawn at random and two picked near given
+# The OBR central path, the premium path and the three simulated paths run in full: one drawn at random and two picked near given
 # percentiles of the final-year gap.
 SHOWN_PATHS = ["central", "wedge", "random", "monthly_p50", "monthly_p90"]
 PATH_SHORT = {"central": "OBR central path", "random": "Random model path", "monthly_p50": "Model path near the median gap",
-              "monthly_p90": "Model path near the 90th percentile", "wedge": "OBR long-term path"}
+              "monthly_p90": "Model path near the 90th percentile", "wedge": "Premium path"}
 ATL = "Adjusted Triple Lock"
 
 
@@ -225,7 +225,7 @@ def pensioners(pid):
     """Step 4: each example pensioner's change in State Pension and in income, each year, on a path."""
     exs = D.examples(D.path(pid))
     titles = [f"({l}) {short_label(ex['meta'])}" for l, ex in zip("abcd", exs.values())]
-    fig = make_subplots(rows=2, cols=2, subplot_titles=titles, shared_xaxes=True, shared_yaxes=True,
+    fig = make_subplots(rows=2, cols=2, subplot_titles=titles, shared_xaxes=True, shared_yaxes="all",
                         vertical_spacing=0.14, horizontal_spacing=0.06)
     for i, ex in enumerate(exs.values()):
         r, c = divmod(i, 2)
