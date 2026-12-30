@@ -1,6 +1,6 @@
 ---
 title: "Pension indexation under forecast uncertainty: the fiscal saving from reforming the UK triple lock"
-date: 2026-11-16
+date: 2026-12-30
 bibliography: references.bib
 jupyter: python3
 format:
