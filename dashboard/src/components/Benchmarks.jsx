@@ -53,7 +53,7 @@ export function ourFigure(metric) {
   if (/^central\.run\.saving_bn\.\d+\.gb\./.test(metric)) return "on the OBR's central path (one scenario), Great Britain";
   if (/^central\.run\.rates\./.test(metric)) return "April 2030 rise on our central path";
   if (/level_ratio/.test(metric)) return "flat rate after the April 2026 rise, replayed from April 2017";
-  if (/^scenario_envelope\.obr_wedge\./.test(metric)) return "2039-40, £bn, ages held fixed, OBR-wedge scenario";
+  if (/^scenario_envelope\.obr_wedge\./.test(metric)) return "2039-40, £bn, OBR-wedge scenario";
   if (/^trajectories\.history\..*\.gross$/.test(metric)) return "had the adjusted Triple Lock started in 2012, in 2026-27";
   if (/^trajectories\.history\..*\.net$/.test(metric)) return "net, had the adjusted Triple Lock started in 2012";
   return null;
