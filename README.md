@@ -2,9 +2,26 @@
 
 **Dashboard: https://policyengine.org/uk/triple-lock**
 
-PolicyEngine UK analysis of the government's adjusted Triple Lock, which replaces the triple lock from April 2030, 2027-28 to 2039-40. Every fiscal and household figure is a full PolicyEngine UK run; nothing is scaled from another run.
+PolicyEngine UK analysis of the government's adjusted Triple Lock, which replaces the triple lock from April 2030, 2027-28 to 2039-40. Every fiscal and household figure in the dashboard release is a full PolicyEngine UK run; nothing in it is scaled from another run. The working paper's forecast is different: see [below](#working-paper-november-2026).
 
 In his speech to Labour's conference on 29 September 2026, Andy Burnham said he would keep the triple lock until 2030 and then "adjust" it: the State Pension would rise every year with prices or 2.5%, and "it will hold its value relative to earnings over time" (as the [BBC live page](https://www.bbc.co.uk/news/live/c6x2zrv774gvt?post=asset%3A7a078b64-1a5e-4ab2-995f-6afcb5daae5d#post) quotes him; `docs/sources.md` lists the posts). DWP's [State Pension uprating analysis](https://www.gov.uk/government/publications/state-pension-uprating-analysis-2026/state-pension-uprating) the same day describes it: from April 2030 the pension keeps "that record high value relative to earnings", rising "at least inflation or 2.5% – and anything more that is needed to retain that value". We read inflation as September CPI, earnings as May–July earnings and the record value as the 2029-30 level. Both rules here follow the triple lock to April 2029. The [Budget](https://www.gov.uk/government/publications/budget-2026-document/budget-2026-html) on 28 October 2026 adopted the rule as the government's adjusted Triple Lock (paragraph 5.23 and Box 5.A): from April 2030 the State Pension rises "by the highest of 2.5%, inflation, or the amount required to maintain its value relative to earnings as reached in April 2029". Earlier releases here called it the Burnham plan; the results keep its id, `burnham_2030`.
+
+## Working paper (November 2026)
+
+**Vahid Ahmadi and Max Ghenis, "Pension indexation under forecast uncertainty: the fiscal saving from reforming the UK triple lock"** ([web](https://www.policyengine.org/uk/triple-lock/paper), [PDF](dashboard/public/paper/web/index.pdf)).
+
+The paper estimates the saving from the adjusted Triple Lock under forecast uncertainty. It sets the scenarios below beside a Bayesian forecast of the uprating inputs, fitted to the OBR's past forecast errors. Its 2039-40 figures (UK, cash):
+
+- **Gross saving:** the median is about £9bn, and a little under half of paths save more than £10bn. These come from rule arithmetic: on each of 399,440 simulated paths, the share of State Pension spending the rule saves, times the OBR central run's spending scaled to that path's triple-lock level. They are not a model run for each path, and they are conditional on the model, its priors and forecast errors over 2027–38 as large as in 2011–26.
+- **Net saving:** after income tax and benefits respond, the median is about £6.4bn. It applies net-to-gross ratios from full PolicyEngine UK runs of both rules, on a stratified sample of 100 of the forecast's paths, to all the paths. We registered the sample's design in `docs/METHOD.md` before the runs, but not this estimator. The registered one, the weighted median of the 100 runs, gives £6.7bn.
+- **Households:** on paths near the median saving, households that lose have £681 a year less on average.
+- **History:** replayed from 2012, the rule removes 42% of the triple lock's excess over earnings, with April 2022's earnings benchmark at CPI. Against published earnings that year it removes 63%.
+
+The forecast was designed after the registered path models failed their tests. The paper reports it by the authors' decision, and both failed verdicts are reported in full. The dashboard and `data/results.json` remain the binding release below, which gives scenarios only.
+
+The paper's source is `paper/index.qmd`, built by `paper/render.sh`. Its figures come from `data/results.json`, `data/b1/` (the Bayesian forecast and the full runs), `data/v1/` and `data/c4/` through `paper/paperdata.py`. `tests/test_paper.py` checks the paper against these files.
+
+This project has been funded by the Nuffield Foundation, but the views expressed are those of the authors and not necessarily the Foundation. Visit [nuffieldfoundation.org](https://www.nuffieldfoundation.org/)
 
 ## The post-Budget release (October 2026)
 
